@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer | Bugwere Royal Kingdom</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Same header, nav, footer styles as index.html */
+
+        
+        :root {
+            --primary-color: #013220; /* Dark green */
+            --secondary-color: #d4af37; /* Gold */
+            --accent-color: #8b0000; /* Dark red */
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --text-color: #333;
+            --text-light: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #025a30);
+            color: var(--text-light);
+            padding: 1.5rem 0;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border-radius: 50%;
+            border: 3px solid var(--secondary-color);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+        
+        .header-text {
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        nav {
+            background-color: var(--dark-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            color: var(--text-light);
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255,255,255,0.1);
+            color: var(--secondary-color);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            width: 70%;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+        
+        .main-content {
+            background-color: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .main-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+        
+        /* Slider Improvements */
+        .slider-container {
+            position: relative;
+            max-width: 100%;
+            margin: 0 auto 2rem;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .mySlides {
+            display: none;
+            position: relative;
+        }
+        
+        .mySlides img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .slide-text {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 2rem 1rem 1rem;
+            text-align: center;
+        }
+        
+        .slide-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+        
+        .slide-text p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 1rem;
+            margin-top: -22px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+            transition: 0.3s ease;
+            user-select: none;
+            background-color: rgba(0,0,0,0.3);
+            border-radius: 50%;
+        }
+        
+        .next {
+            right: 1rem;
+        }
+        
+        .prev {
+            left: 1rem;
+        }
+        
+        .prev:hover, .next:hover {
+            background-color: rgba(0,0,0,0.8);
+            transform: scale(1.1);
+        }
+        
+        /* Events Section */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .event-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .event-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .event-details {
+            padding: 1.5rem;
+        }
+        
+        .event-date {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        /* Leadership Section */
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .leader-card {
+            text-align: center;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .leader-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--secondary-color);
+            margin: 0 auto 1rem;
+        }
+        
+        .leader-title {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+        
+        /* Gallery Preview */
+        .gallery-preview {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .gallery-item {
+            height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Newsletter Section */
+        .newsletter-form {
+            display: flex;
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form button {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            background: #c9a227;
+        }
+        
+        /* Social Media */
+        .social-media {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .social-media a {
+            color: var(--primary-color);
+            background: var(--light-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-media a:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Language Toggle */
+        .language-toggle {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+        
+        .language-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .language-btn:hover {
+            background: var(--secondary-color);
+        }
+        
+        /* Footer Improvements */
+        footer {
+            background: linear-gradient(135deg, var(--dark-color), #111);
+            color: var(--text-light);
+            padding: 3rem 0 1.5rem;
+            text-align: center;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .copyright {
+            opacity: 0.8;
+            font-size: 0.9rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .gallery-preview {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .logo-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav a {
+                padding: 0.8rem;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .mySlides img {
+                height: 300px;
+            }
+            
+            .main-content {
+                padding: 1.5rem;
+            }
+            
+            .gallery-preview {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                border-radius: 4px;
+                margin-bottom: 0.5rem;
+            }
+            
+            .newsletter-form button {
+                border-radius: 4px;
+                padding: 0.8rem;
+            }
+            
+            .gallery-preview {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animated {
+            animation: fadeIn 0.6s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+    
+        
+        /* Volunteer Page Specific Styles */
+        .volunteer-hero {
+            background: linear-gradient(rgba(1, 50, 32, 0.8), rgba(1, 50, 32, 0.8)), 
+                        url('img/volunteer-hero.jpg') center/cover no-repeat;
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .volunteer-hero h2 {
+            color: var(--secondary-color);
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .volunteer-hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .volunteer-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+        
+        .opportunities-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .opportunity-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .opportunity-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .opportunity-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .opportunity-details {
+            padding: 1.5rem;
+        }
+        
+        .opportunity-type {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .opportunity-title {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+        
+        .opportunity-meta {
+            display: flex;
+            align-items: center;
+            color: var(--accent-color);
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+            gap: 1rem;
+        }
+        
+        .opportunity-meta i {
+            margin-right: 0.3rem;
+        }
+        
+        .volunteer-form-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-top: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .submit-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        .submit-btn:hover {
+            background: #025a30;
+        }
+        
+        .benefits-section {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 3rem;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .benefit-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .benefit-card i {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .testimonials-section {
+            margin-top: 3rem;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            font-size: 4rem;
+            color: rgba(1, 50, 32, 0.1);
+            position: absolute;
+            top: 0.5rem;
+            left: 1rem;
+            line-height: 1;
+        }
+        
+        .testimonial-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            margin-top: 1rem;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 1rem;
+        }
+        
+        .author-info h4 {
+            margin-bottom: 0.2rem;
+            color: var(--primary-color);
+        }
+        
+        .author-info p {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .volunteer-hero h2 {
+                font-size: 2rem;
+            }
+            
+            .volunteer-hero {
+                padding: 3rem 1rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .opportunities-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="language-toggle">
+            <button class="language-btn">English | Lugwere</button>
+        </div>
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="img/logo.jpg" alt="Obwa Ikumbania Bwa Bugwere Royal Kingdom Logo" class="logo">
+                <div class="header-text">
+                    <h1>Obwa Ikumbania Bwa Bugwere Royal Kingdom</h1>
+                    <p>Join Our Community of Volunteers</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html">Home</a>
+            <a href="history.html">Our History</a>
+            <a href="culture.html">Our Culture</a>
+            <a href="projects.html">Community Projects</a>
+            <a href="volunteer.html" class="active">Volunteer</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="volunteer-hero">
+            <h2>Volunteer With Us</h2>
+            <p>Share your skills, learn our culture, and make a lasting impact in Bugwere communities</p>
+        </div>
+        
+        <section class="main-content">
+            <div class="volunteer-intro">
+                <h3>Make a Difference</h3>
+                <p>The Bugwere Royal Kingdom welcomes volunteers from all backgrounds to contribute to our community development and cultural preservation efforts. Whether you can give a few hours or make a long-term commitment, your time and talents can help us achieve our mission.</p>
+            </div>
+            
+            <h3>Current Volunteer Opportunities</h3>
+            <div class="opportunities-container">
+                <div class="opportunity-card">
+                    <img src="img/volunteer1.jpg" alt="Teaching Volunteers" class="opportunity-image">
+                    <div class="opportunity-details">
+                        <span class="opportunity-type">Education</span>
+                        <h3 class="opportunity-title">School Tutoring Program</h3>
+                        <div class="opportunity-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Kibuku District</span>
+                            <span><i class="fas fa-clock"></i> 5-10 hrs/week</span>
+                        </div>
+                        <p>Help students improve their literacy and numeracy skills at our community schools. Training and materials provided.</p>
+                        <a href="#volunteer-form" class="learn-more">Apply Now →</a>
+                    </div>
+                </div>
+                
+                <div class="opportunity-card">
+                    <img src="img/volunteer2.jpg" alt="Cultural Documentation" class="opportunity-image">
+                    <div class="opportunity-details">
+                        <span class="opportunity-type">Cultural Preservation</span>
+                        <h3 class="opportunity-title">Oral History Documentation</h3>
+                        <div class="opportunity-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Multiple Locations</span>
+                            <span><i class="fas fa-clock"></i> Flexible</span>
+                        </div>
+                        <p>Record and transcribe interviews with elders to preserve Bugwere history and traditions for future generations.</p>
+                        <a href="#volunteer-form" class="learn-more">Apply Now →</a>
+                    </div>
+                </div>
+                
+                <div class="opportunity-card">
+                    <img src="img/volunteer3.jpg" alt="Agriculture Volunteer" class="opportunity-image">
+                    <div class="opportunity-details">
+                        <span class="opportunity-type">Agriculture</span>
+                        <h3 class="opportunity-title">Sustainable Farming Assistant</h3>
+                        <div class="opportunity-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Rural Villages</span>
+                            <span><i class="fas fa-clock"></i> Seasonal</span>
+                        </div>
+                        <p>Work with local farmers to implement climate-smart techniques and organic farming practices.</p>
+                        <a href="#volunteer-form" class="learn-more">Apply Now →</a>
+                    </div>
+                </div>
+                
+                <div class="opportunity-card">
+                    <img src="img/volunteer4.jpg" alt="Health Volunteer" class="opportunity-image">
+                    <div class="opportunity-details">
+                        <span class="opportunity-type">Health</span>
+                        <h3 class="opportunity-title">Community Health Outreach</h3>
+                        <div class="opportunity-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Pallisa District</span>
+                            <span><i class="fas fa-clock"></i> 8 hrs/week</span>
+                        </div>
+                        <p>Assist with health education campaigns, vaccination drives, and basic health screenings.</p>
+                        <a href="#volunteer-form" class="learn-more">Apply Now →</a>
+                    </div>
+                </div>
+                
+                <div class="opportunity-card">
+                    <img src="img/volunteer5.jpg" alt="Construction Volunteer" class="opportunity-image">
+                    <div class="opportunity-details">
+                        <span class="opportunity-type">Construction</span>
+                        <h3 class="opportunity-title">School Building Project</h3>
+                        <div class="opportunity-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Budaka District</span>
+                            <span><i class="fas fa-clock"></i> Full-time</span>
+                        </div>
+                        <p>Help construct new classrooms using local materials and traditional building techniques.</p>
+                        <a href="#volunteer-form" class="learn-more">Apply Now →</a>
+                    </div>
+                </div>
+                
+                <div class="opportunity-card">
+                    <img src="img/volunteer6.jpg" alt="Digital Volunteer" class="opportunity-image">
+                    <div class="opportunity-details">
+                        <span class="opportunity-type">Remote Opportunity</span>
+                        <h3 class="opportunity-title">Digital Content Creator</h3>
+                        <div class="opportunity-meta">
+                            <span><i class="fas fa-laptop"></i> Remote</span>
+                            <span><i class="fas fa-clock"></i> Flexible</span>
+                        </div>
+                        <p>Create educational content, manage social media, or help with website development from anywhere.</p>
+                        <a href="#volunteer-form" class="learn-more">Apply Now →</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="benefits-section">
+                <h3>Benefits of Volunteering</h3>
+                <p>Volunteering with the Bugwere Royal Kingdom offers rewarding experiences and valuable benefits:</p>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <i class="fas fa-hands-helping"></i>
+                        <h4>Make an Impact</h4>
+                        <p>Directly contribute to meaningful community development and cultural preservation.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <i class="fas fa-book"></i>
+                        <h4>Cultural Immersion</h4>
+                        <p>Deepen your understanding of Bugwere traditions through firsthand experience.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <i class="fas fa-users"></i>
+                        <h4>Community Connection</h4>
+                        <p>Build lasting relationships with local community members and leaders.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <i class="fas fa-certificate"></i>
+                        <h4>Skill Development</h4>
+                        <p>Gain valuable experience and references for your professional development.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonials-section">
+                <h3>Volunteer Testimonials</h3>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>Volunteering with the Bugwere Royal Kingdom was a transformative experience. The warmth of the community and the richness of the culture made my time there unforgettable. I helped document traditional songs and dances, and in return, I gained a new family.</p>
+                        <div class="testimonial-author">
+                            <img src="img/volunteer-test1.jpg" alt="Sarah K." class="author-avatar">
+                            <div class="author-info">
+                                <h4>Sarah K.</h4>
+                                <p>Cultural Documentation Volunteer, 2023</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>As a construction volunteer, I worked alongside local builders to construct a new classroom. The teamwork and shared purpose created bonds that go beyond language. I learned traditional building techniques while contributing to education access.</p>
+                        <div class="testimonial-author">
+                            <img src="img/volunteer-test2.jpg" alt="James M." class="author-avatar">
+                            <div class="author-info">
+                                <h4>James M.</h4>
+                                <p>Construction Volunteer, 2022</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="volunteer-form" class="volunteer-form-container">
+                <h3>Volunteer Application Form</h3>
+                <p>Please fill out this form to begin your volunteer journey with us. We'll contact you within 5 business days.</p>
+                
+                <form id="volunteerForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstname">First Name</label>
+                            <input type="text" id="firstname" name="firstname" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="lastname">Last Name</label>
+                            <input type="text" id="lastname" name="lastname" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="country">Country of Residence</label>
+                        <input type="text" id="country" name="country" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="interest">Area of Interest</label>
+                        <select id="interest" name="interest" required>
+                            <option value="">Select an area</option>
+                            <option value="education">Education</option>
+                            <option value="health">Health</option>
+                            <option value="agriculture">Agriculture</option>
+                            <option value="construction">Construction</option>
+                            <option value="culture">Cultural Preservation</option>
+                            <option value="remote">Remote/Digital</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="skills">Skills and Experience</label>
+                        <textarea id="skills" name="skills" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="availability">Availability</label>
+                        <select id="availability" name="availability" required>
+                            <option value="">Select availability</option>
+                            <option value="fulltime">Full-time (1+ months)</option>
+                            <option value="parttime">Part-time (10-20 hrs/week)</option>
+                            <option value="flexible">Flexible Schedule</option>
+                            <option value="remote">Remote Work</option>
+                            <option value="shortterm">Short-term (1-4 weeks)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="motivation">Why do you want to volunteer with us?</label>
+                        <textarea id="motivation" name="motivation" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="checkbox" id="agree" name="agree" required>
+                        <label for="agree">I agree to the terms and conditions of volunteering</label>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Submit Application</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="history.html">Our History</a></li>
+                        <li><a href="culture.html">Our Culture</a></li>
+                        <li><a href="projects.html">Community Projects</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>About Us</h3>
+                    <ul>
+                        <li><a href="leadership.html">Royal Council</a></li>
+                        <li><a href="heritage.html">Heritage Sites</a></li>
+                        <li><a href="news.html">News & Events</a></li>
+                        <li><a href="donate.html">Support Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Bugwere Royal Palace, Uganda</li>
+                        <li><i class="fas fa-phone"></i> +256 XXX XXX XXX</li>
+                        <li><i class="fas fa-envelope"></i> info@bugwerekingdom.org</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Follow Us</h3>
+                    <div class="social-media">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Obwa Ikumbania Bwa Bugwere Royal Kingdom. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Volunteer form functionality
+        document.getElementById('volunteerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Form validation would go here
+            // In a real implementation, this would send the data to a server
+            
+            alert('Thank you for your volunteer application! We will review your information and contact you soon.');
+            this.reset();
+        });
+        
+        // Language toggle functionality
+        const languageBtn = document.querySelector('.language-btn');
+        if (languageBtn) {
+            languageBtn.addEventListener('click', () => {
+                // This would be expanded for actual language switching
+                alert('Language switching functionality would be implemented here');
+            });
+        }
+        
+        // Set active nav link
+        document.querySelectorAll('nav a').forEach(link => {
+            if (link.href === window.location.href) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+
+</body>
+</html>

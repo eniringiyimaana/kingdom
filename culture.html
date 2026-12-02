@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Culture | Bugwere Royal Kingdom</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Same header, nav, footer styles as index.html */
+
+    
+        :root {
+            --primary-color: #013220; /* Dark green */
+            --secondary-color: #d4af37; /* Gold */
+            --accent-color: #8b0000; /* Dark red */
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --text-color: #333;
+            --text-light: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #025a30);
+            color: var(--text-light);
+            padding: 1.5rem 0;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border-radius: 50%;
+            border: 3px solid var(--secondary-color);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+        
+        .header-text {
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        nav {
+            background-color: var(--dark-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            color: var(--text-light);
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255,255,255,0.1);
+            color: var(--secondary-color);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            width: 70%;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+        
+        .main-content {
+            background-color: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .main-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+        
+        /* Slider Improvements */
+        .slider-container {
+            position: relative;
+            max-width: 100%;
+            margin: 0 auto 2rem;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .mySlides {
+            display: none;
+            position: relative;
+        }
+        
+        .mySlides img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .slide-text {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 2rem 1rem 1rem;
+            text-align: center;
+        }
+        
+        .slide-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+        
+        .slide-text p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 1rem;
+            margin-top: -22px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+            transition: 0.3s ease;
+            user-select: none;
+            background-color: rgba(0,0,0,0.3);
+            border-radius: 50%;
+        }
+        
+        .next {
+            right: 1rem;
+        }
+        
+        .prev {
+            left: 1rem;
+        }
+        
+        .prev:hover, .next:hover {
+            background-color: rgba(0,0,0,0.8);
+            transform: scale(1.1);
+        }
+        
+        /* Events Section */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .event-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .event-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .event-details {
+            padding: 1.5rem;
+        }
+        
+        .event-date {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        /* Leadership Section */
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .leader-card {
+            text-align: center;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .leader-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--secondary-color);
+            margin: 0 auto 1rem;
+        }
+        
+        .leader-title {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+        
+        /* Gallery Preview */
+        .gallery-preview {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .gallery-item {
+            height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Newsletter Section */
+        .newsletter-form {
+            display: flex;
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form button {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            background: #c9a227;
+        }
+        
+        /* Social Media */
+        .social-media {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .social-media a {
+            color: var(--primary-color);
+            background: var(--light-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-media a:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Language Toggle */
+        .language-toggle {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+        
+        .language-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .language-btn:hover {
+            background: var(--secondary-color);
+        }
+        
+        /* Footer Improvements */
+        footer {
+            background: linear-gradient(135deg, var(--dark-color), #111);
+            color: var(--text-light);
+            padding: 3rem 0 1.5rem;
+            text-align: center;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .copyright {
+            opacity: 0.8;
+            font-size: 0.9rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .gallery-preview {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .logo-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav a {
+                padding: 0.8rem;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .mySlides img {
+                height: 300px;
+            }
+            
+            .main-content {
+                padding: 1.5rem;
+            }
+            
+            .gallery-preview {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                border-radius: 4px;
+                margin-bottom: 0.5rem;
+            }
+            
+            .newsletter-form button {
+                border-radius: 4px;
+                padding: 0.8rem;
+            }
+            
+            .gallery-preview {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animated {
+            animation: fadeIn 0.6s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+    
+        
+        /* Culture Page Specific Styles */
+        .culture-hero {
+            background: linear-gradient(rgba(1, 50, 32, 0.7), rgba(1, 50, 32, 0.7)), 
+                        url('img/6.jpg') center/cover no-repeat;
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .culture-hero h2 {
+            color: var(--secondary-color);
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .culture-hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .culture-section {
+            margin-bottom: 3rem;
+        }
+        
+        .culture-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .culture-card.reverse {
+            grid-template-columns: 1fr 1fr;
+            direction: rtl;
+        }
+        
+        .culture-card.reverse > * {
+            direction: ltr;
+        }
+        
+        .culture-image {
+            height: 100%;
+            min-height: 300px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .culture-content {
+            padding: 2rem;
+        }
+        
+        .culture-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        
+        .culture-content h3 i {
+            color: var(--secondary-color);
+            margin-right: 0.5rem;
+        }
+        
+        .tab-container {
+            margin-top: 2rem;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+        
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .language-section {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+        
+        .language-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .language-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .language-card h4 {
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .cultural-calendar {
+            margin-top: 3rem;
+        }
+        
+        .calendar-events {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .event-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .event-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .event-details {
+            padding: 1.5rem;
+        }
+        
+        .event-date {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .quote-section {
+            background: var(--primary-color);
+            color: white;
+            padding: 3rem;
+            border-radius: 8px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        .quote-section p {
+            font-size: 1.5rem;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto 1rem;
+        }
+        
+        .quote-author {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .culture-card,
+            .culture-card.reverse {
+                grid-template-columns: 1fr;
+                direction: ltr;
+            }
+            
+            .culture-hero {
+                padding: 3rem 1rem;
+            }
+            
+            .culture-hero h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+
+        /* Months Grid Styles */
+.months-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.month-card {
+    display: flex;
+    align-items: center;
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.month-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.month-number {
+    background: var(--secondary-color);
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 1rem;
+    flex-shrink: 0;
+}
+
+.month-names {
+    flex: 1;
+}
+
+.english-name {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 0.2rem;
+}
+
+.lugwere-name {
+    font-size: 0.9rem;
+    color: var(--text-color);
+    font-style: italic;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .months-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .months-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* Clans Section Styles */
+.clans-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.clan-card {
+    display: flex;
+    align-items: center;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.clan-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.clan-badge {
+    background: var(--primary-color);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-right: 1.5rem;
+    flex-shrink: 0;
+}
+
+.clan-details h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.clan-details p {
+    font-size: 0.9rem;
+    color: var(--text-color);
+    opacity: 0.9;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .clans-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .clans-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .clan-card {
+        padding: 1rem;
+    }
+    
+    .clan-badge {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+        margin-right: 1rem;
+    }
+}
+
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="language-toggle">
+            <button class="language-btn">English | Lugwere</button>
+        </div>
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="img/logo.jpg" alt="Obwa Ikumbania Bwa Bugwere Royal Kingdom Logo" class="logo">
+                <div class="header-text">
+                    <h1>Obwa Ikumbania Bwa Bugwere Royal Kingdom</h1>
+                    <p>Celebrating Our Rich Cultural Heritage</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html">Home</a>
+            <a href="history.html">Our History</a>
+            <a href="culture.html" class="active">Our Culture</a>
+            <a href="news.html">News & Events</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="leadership.html">Royal Council</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="culture-hero">
+            <h2>The Heart of Bugwere</h2>
+            <p>Discover the traditions, values, and way of life that have defined the Bugwere people for centuries</p>
+        </div>
+        
+        <section class="main-content">
+            <div class="culture-section">
+                <div class="culture-card">
+                    <img src="img/uh.jpg" alt="Traditional Dancers" class="culture-image">
+                    <div class="culture-content">
+                        <h3><i class="fas fa-music"></i> Music & Dance</h3>
+                        <p>The Bugwere people have a rich tradition of music and dance that accompanies important ceremonies and celebrations. Our traditional instruments include the <em>endere</em> (flute), <em>engoma</em> (drums), and <em>endongo</em> (lyre).</p>
+                        <p>Dances like <em>Ekitaguriro</em> tell stories of our history, while <em>Amayebe</em> is performed during harvest celebrations. Each dance has its own unique costumes, rhythms, and meanings deeply rooted in our culture.</p>
+                        
+                        <div class="tab-container">
+                            <div class="tab-buttons">
+                                <button class="tab-btn active" data-tab="dance-types">Dance Types</button>
+                                <button class="tab-btn" data-tab="instruments">Instruments</button>
+                                <button class="tab-btn" data-tab="performances">Performances</button>
+                            </div>
+                            
+                            <div class="tab-content active" id="dance-types">
+                                <ul>
+                                    <li><strong>Ekitaguriro</strong> - Warrior dance showcasing bravery</li>
+                                    <li><strong>Amayebe</strong> - Harvest celebration dance</li>
+                                    <li><strong>Ebisoko</strong> - Storytelling through movement</li>
+                                    <li><strong>Ekirere</strong> - Coming-of-age dance</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="tab-content" id="instruments">
+                                <ul>
+                                    <li><strong>Engoma</strong> - Traditional drums of various sizes</li>
+                                    <li><strong>Endere</strong> - Bamboo flute with distinctive sound</li>
+                                    <li><strong>Endongo</strong> - Eight-stringed lyre</li>
+                                    <li><strong>Ensaasi</strong> - Shakers made from gourds</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="tab-content" id="performances">
+                                <p>Traditional performances occur during:</p>
+                                <ul>
+                                    <li>Royal ceremonies</li>
+                                    <li>Harvest festivals</li>
+                                    <li>Wedding celebrations</li>
+                                    <li>Initiation rites</li>
+                                    <li>Community gatherings</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="culture-card reverse">
+                    <img src="img/food.jpg" alt="Traditional Meal" class="culture-image">
+                    <div class="culture-content">
+                        <h3><i class="fas fa-utensils"></i> Cuisine</h3>
+                        <p>Bugwere cuisine reflects our agricultural heritage and connection to the land. Staple foods include millet, cassava, sweet potatoes, and beans, often accompanied by fresh vegetables from our gardens.</p>
+                        <p>Traditional dishes like <em>Atapa</em> (millet bread) and <em>Malewa</em> (bamboo shoots) are prepared during special occasions. Our food is not just nourishment but a way to maintain community bonds and celebrate our identity.</p>
+                        
+                        <h4>Signature Dishes:</h4>
+                        <ul>
+                            <li><strong>Atapa</strong> - Millet bread served with groundnut sauce</li>
+                            <li><strong>Malewa</strong> - Tender bamboo shoots with peanut sauce</li>
+                            <li><strong>Eshabwe</strong> - Ghee sauce served with millet</li>
+                            <li><strong>Omukaro</strong> - Fermented millet drink</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="culture-card">
+                    <img src="img/3.jpg" alt="Traditional Attire" class="culture-image">
+                    <div class="culture-content">
+                        <h3><i class="fas fa-tshirt"></i> Traditional Attire</h3>
+                        <p>Bugwere traditional clothing varies by occasion, status, and age group. Our textiles feature distinctive patterns and colors that carry cultural significance, often made from locally sourced materials.</p>
+                        <p>For men, the <em>Kanzu</em> is a common traditional garment, while women wear <em>Gomesi</em> with Bugwere-specific patterns. Royal attire incorporates special designs and accessories that denote status and lineage.</p>
+                        
+                        <h4>Clothing Types:</h4>
+                        <ul>
+                            <li><strong>Kanzu</strong> - Men's traditional robe</li>
+                            <li><strong>Gomasi</strong> - Women's floor-length dress</li>
+                            <li><strong>Omugeile</strong> - Bark cloth for ceremonial use</li>
+                    
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="language-section">
+                <h3><i class="fas fa-language"></i> Lugwere Language</h3>
+                <p>Lugwere is the language of the Bugwere people, belonging to the Bantu language family. It is central to our identity and carries our worldview, history, and traditions.</p>
+                
+                <div class="language-examples">
+                    <div class="language-card">
+                        <h4>Common Greetings</h4>
+                        <p><strong>Koizeyo?</strong> - How are you?<br>
+                        <strong>Ndiyo musca</strong> - Fine/good<br>
+                        <strong>Webale</strong> - Thank you<br>
+                        <strong>Kale</strong> - Okay/alright</p>
+                    </div>
+                    
+                    <div class="language-card">
+                        <h4>Family Terms</h4>
+                        <p><strong>Baaba</strong> - Father<br>
+                        <strong>Maama</strong> - Mother<br>
+                        <strong>Mwana</strong> - Child<br>
+                        <strong>Jajja</strong> - Grandparent</p>
+                    </div>
+                    
+                    <div class="language-card">
+                        <h4>Cultural Words</h4>
+                        <p><strong>Obwa Ikumbania</strong> - The Kingdom<br>
+                        <strong>Empisa</strong> - Customs<br>
+                        <strong>Eby'obufuzi</strong> - Traditions<br>
+                        <strong>Engoma</strong> - Drum</p>
+                    </div>
+                    
+                    <div class="language-card">
+                        <h4>Proverb</h4>
+                        <p><em>"Engoye enene tejjizwa mububuzi"</em><br>
+                        "Big garments don't come from small threads."<br>
+                        Meaning: Great things start small.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quote-section">
+                <p>"A people without the knowledge of their past history, origin and culture is like a tree without roots."</p>
+                <div class="quote-author">- Bugwere Proverb</div>
+            </div>
+
+
+            <!-- Clans of Bugwere Section -->
+<div class="culture-section">
+    <h2><i class="fas fa-users"></i> Clans of Bugwere</h2>
+    <p>The Bugwere Kingdom is composed of several clans, each with its own identity and traditional roles within the kingdom.</p>
+    
+    <div class="clans-container">
+        <div class="clan-card">
+            <div class="clan-badge">B</div>
+            <div class="clan-details">
+                <h3>Bagema</h3>
+                <p>Known for their wisdom and traditional healing practices</p>
+            </div>
+        </div>
+        
+        <div class="clan-card">
+            <div class="clan-badge">B</div>
+            <div class="clan-details">
+                <h3>Bakatikoko</h3>
+                <p>Traditional hunters and warriors of the kingdom</p>
+            </div>
+        </div>
+        
+        <div class="clan-card">
+            <div class="clan-badge">B</div>
+            <div class="clan-details">
+                <h3>Baikomba</h3>
+                <p>Skilled farmers and land custodians</p>
+            </div>
+        </div>
+        
+        <div class="clan-card">
+            <div class="clan-badge">B</div>
+            <div class="clan-details">
+                <h3>Baloki</h3>
+                <p>Known for their craftsmanship and tool-making</p>
+            </div>
+        </div>
+        
+        <div class="clan-card">
+            <div class="clan-badge">B</div>
+            <div class="clan-details">
+                <h3>Balalaka</h3>
+                <p>Traditional musicians and storytellers</p>
+            </div>
+        </div>
+        
+        <div class="clan-card">
+            <div class="clan-badge">B</div>
+            <div class="clan-details">
+                <h3>Balangira</h3>
+                <p>Royal clan with lineage to the throne</p>
+            </div>
+        </div>
+        
+        <div class="clan-card">
+            <div class="clan-badge">B</div>
+            <div class="clan-details">
+                <h3>Bakomolo</h3>
+                <p>Fishermen and water resource managers</p>
+            </div>
+        </div>
+        
+        <div class="clan-card">
+            <div class="clan-badge">B</div>
+            <div class="clan-details">
+                <h3>Baganza</h3>
+                <p>Traditional iron workers and blacksmiths</p>
+            </div>
+        </div>
+        
+        <div class="clan-card">
+            <div class="clan-badge">B</div>
+            <div class="clan-details">
+                <h3>Badaka</h3>
+                <p>Known for their rain-making traditions</p>
+            </div>
+        </div>
+        
+        <div class="clan-card">
+            <div class="clan-badge">B</div>
+            <div class="clan-details">
+                <h3>Bakaligwoko</h3>
+                <p>Traditional builders and architects</p>
+            </div>
+        </div>
+        
+        <div class="clan-card">
+            <div class="clan-badge">B</div>
+            <div class="clan-details">
+                <h3>Banaminto</h3>
+                <p>Keepers of royal traditions and ceremonies</p>
+            </div>
+        </div>
+        
+        <div class="clan-card">
+            <div class="clan-badge">B</div>
+            <div class="clan-details">
+                <h3>Banyekero</h3>
+                <p>Traditional boundary keepers and mediators</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+            <!-- Months in Lugwere Section -->
+<div class="language-section">
+    <h3><i class="fas fa-calendar"></i> Months of the Year in Lugwere</h3>
+    <p>The Bugwere calendar follows the lunar cycles with traditional names for each month:</p>
+    
+    <div class="months-grid">
+        <div class="month-card">
+            <div class="month-number">1</div>
+            <div class="month-names">
+                <div class="english-name">January</div>
+                <div class="lugwere-name">Gusooka, Nankungu</div>
+            </div>
+        </div>
+        
+        <div class="month-card">
+            <div class="month-number">2</div>
+            <div class="month-names">
+                <div class="english-name">February</div>
+                <div class="lugwere-name">Gwakubiri</div>
+            </div>
+        </div>
+        
+        <div class="month-card">
+            <div class="month-number">3</div>
+            <div class="month-names">
+                <div class="english-name">March</div>
+                <div class="lugwere-name">Gwakusatu, Naizuba</div>
+            </div>
+        </div>
+        
+        <div class="month-card">
+            <div class="month-number">4</div>
+            <div class="month-names">
+                <div class="english-name">April</div>
+                <div class="lugwere-name">Gwakuna</div>
+            </div>
+        </div>
+        
+        <div class="month-card">
+            <div class="month-number">5</div>
+            <div class="month-names">
+                <div class="english-name">May</div>
+                <div class="lugwere-name">Gwakutaanu, Nanzala</div>
+            </div>
+        </div>
+        
+        <div class="month-card">
+            <div class="month-number">6</div>
+            <div class="month-names">
+                <div class="english-name">June</div>
+                <div class="lugwere-name">Gwamukaaga</div>
+            </div>
+        </div>
+        
+        <div class="month-card">
+            <div class="month-number">7</div>
+            <div class="month-names">
+                <div class="english-name">July</div>
+                <div class="lugwere-name">Gwamusaavu</div>
+            </div>
+        </div>
+        
+        <div class="month-card">
+            <div class="month-number">8</div>
+            <div class="month-names">
+                <div class="english-name">August</div>
+                <div class="lugwere-name">Gwamunaana</div>
+            </div>
+        </div>
+        
+        <div class="month-card">
+            <div class="month-number">9</div>
+            <div class="month-names">
+                <div class="english-name">September</div>
+                <div class="lugwere-name">Gwamwenda, Musambenya</div>
+            </div>
+        </div>
+        
+        <div class="month-card">
+            <div class="month-number">10</div>
+            <div class="month-names">
+                <div class="english-name">October</div>
+                <div class="lugwere-name">Gwekumi</div>
+            </div>
+        </div>
+        
+        <div class="month-card">
+            <div class="month-number">11</div>
+            <div class="month-names">
+                <div class="english-name">November</div>
+                <div class="lugwere-name">Gwekumi nangumo</div>
+            </div>
+        </div>
+        
+        <div class="month-card">
+            <div class="month-number">12</div>
+            <div class="month-names">
+                <div class="english-name">December</div>
+                <div class="lugwere-name">Gwekumi namibiri</div>
+            </div>
+        </div>
+    </div>
+</div>
+            
+        
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="history.html">Our History</a></li>
+                        <li><a href="culture.html">Our Culture</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>About Us</h3>
+                    <ul>
+                        <li><a href="leadership.html">Royal Council</a></li>
+                        <li><a href="traditions.html">Traditions</a></li>
+                        <li><a href="heritage.html">Heritage Sites</a></li>
+                        <li><a href="projects.html">Community Projects</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Bugwere Royal Palace, Uganda</li>
+                        <li><i class="fas fa-phone"></i> +256 XXX XXX XXX</li>
+                        <li><i class="fas fa-envelope"></i> info@bugwerekingdom.org</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Follow Us</h3>
+                    <div class="social-media">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Obwa Ikumbania Bwa Bugwere Royal Kingdom. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab functionality
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.dataset.tab;
+                const tabContainer = btn.closest('.tab-container');
+                
+                // Remove active class from all buttons and contents
+                tabContainer.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                tabContainer.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding content
+                btn.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Language toggle functionality
+        const languageBtn = document.querySelector('.language-btn');
+        if (languageBtn) {
+            languageBtn.addEventListener('click', () => {
+                // This would be expanded for actual language switching
+                alert('Language switching functionality would be implemented here');
+            });
+        }
+        
+        // Set active nav link
+        document.querySelectorAll('nav a').forEach(link => {
+            if (link.href === window.location.href) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Council | Bugwere Royal Kingdom</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Same header, nav, footer styles as index.html */
+
+        
+        :root {
+            --primary-color: #013220; /* Dark green */
+            --secondary-color: #d4af37; /* Gold */
+            --accent-color: #8b0000; /* Dark red */
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --text-color: #333;
+            --text-light: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #025a30);
+            color: var(--text-light);
+            padding: 1.5rem 0;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border-radius: 50%;
+            border: 3px solid var(--secondary-color);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+        
+        .header-text {
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        nav {
+            background-color: var(--dark-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            color: var(--text-light);
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255,255,255,0.1);
+            color: var(--secondary-color);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            width: 70%;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+        
+        .main-content {
+            background-color: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .main-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+        
+        /* Slider Improvements */
+        .slider-container {
+            position: relative;
+            max-width: 100%;
+            margin: 0 auto 2rem;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .mySlides {
+            display: none;
+            position: relative;
+        }
+        
+        .mySlides img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .slide-text {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 2rem 1rem 1rem;
+            text-align: center;
+        }
+        
+        .slide-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+        
+        .slide-text p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 1rem;
+            margin-top: -22px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+            transition: 0.3s ease;
+            user-select: none;
+            background-color: rgba(0,0,0,0.3);
+            border-radius: 50%;
+        }
+        
+        .next {
+            right: 1rem;
+        }
+        
+        .prev {
+            left: 1rem;
+        }
+        
+        .prev:hover, .next:hover {
+            background-color: rgba(0,0,0,0.8);
+            transform: scale(1.1);
+        }
+        
+        /* Events Section */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .event-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .event-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .event-details {
+            padding: 1.5rem;
+        }
+        
+        .event-date {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        /* Leadership Section */
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .leader-card {
+            text-align: center;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .leader-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--secondary-color);
+            margin: 0 auto 1rem;
+        }
+        
+        .leader-title {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+        
+        /* Gallery Preview */
+        .gallery-preview {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .gallery-item {
+            height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Newsletter Section */
+        .newsletter-form {
+            display: flex;
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form button {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            background: #c9a227;
+        }
+        
+        /* Social Media */
+        .social-media {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .social-media a {
+            color: var(--primary-color);
+            background: var(--light-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-media a:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Language Toggle */
+        .language-toggle {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+        
+        .language-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .language-btn:hover {
+            background: var(--secondary-color);
+        }
+        
+        /* Footer Improvements */
+        footer {
+            background: linear-gradient(135deg, var(--dark-color), #111);
+            color: var(--text-light);
+            padding: 3rem 0 1.5rem;
+            text-align: center;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .copyright {
+            opacity: 0.8;
+            font-size: 0.9rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .gallery-preview {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .logo-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav a {
+                padding: 0.8rem;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .mySlides img {
+                height: 300px;
+            }
+            
+            .main-content {
+                padding: 1.5rem;
+            }
+            
+            .gallery-preview {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                border-radius: 4px;
+                margin-bottom: 0.5rem;
+            }
+            
+            .newsletter-form button {
+                border-radius: 4px;
+                padding: 0.8rem;
+            }
+            
+            .gallery-preview {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animated {
+            animation: fadeIn 0.6s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+    
+        
+        /* Leadership Page Specific Styles */
+        .leadership-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .leader-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .leader-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .leader-image {
+            height: 300px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .leader-details {
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .leader-name {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .leader-title {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .leader-bio {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        .leader-contact {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .government-structure {
+            margin-top: 3rem;
+        }
+        
+        .structure-diagram {
+            width: 100%;
+            max-width: 800px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .council-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .council-table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+        
+        .council-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .council-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .council-table tr:hover {
+            background: rgba(1, 50, 32, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="language-toggle">
+            <button class="language-btn">English | Lugwere</button>
+        </div>
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="img/logo.jpg" alt="Obwa Ikumbania Bwa Bugwere Royal Kingdom Logo" class="logo">
+                <div class="header-text">
+                    <h1>Obwa Ikumbania Bwa Bugwere Royal Kingdom</h1>
+                    <p>Meet Our Royal Council and Leadership</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html">Home</a>
+            <a href="history.html">Our History</a>
+            <a href="news.html">News & Events</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="leadership.html" class="active">Royal Council</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="main-content">
+            <div class="leadership-intro">
+                <h2>The Royal Council</h2>
+                <p>The Bugwere Royal Council serves as the governing body of our kingdom, preserving our traditions while guiding our community into the future. The council is composed of respected elders, clan representatives, and appointed officials who advise the cultural leader.</p>
+            </div>
+            
+            <div class="leadership-grid">
+                <div class="leader-card">
+                    <img src="img/king6.jpg" alt="His Royal Highness" class="leader-image">
+                    <div class="leader-details">
+                        <h3 class="leader-name">His Royal Highness</h3>
+                        <span class="leader-title">Cultural Leader</span>
+                        <p class="leader-bio">The reigning monarch and spiritual leader of the Bugwere people, serving as the living symbol of our cultural heritage and unity.</p>
+                        <p class="leader-contact">Office: Royal Palace, Bugwere</p>
+                    </div>
+                </div>
+                
+                <div class="leader-card">
+                    <img src="img/4.jpg" alt="Nabongo Wakhooli" class="leader-image">
+                    <div class="leader-details">
+                        <h3 class="leader-name">Nabongo Wakhooli</h3>
+                        <span class="leader-title">Prime Minister</span>
+                        <p class="leader-bio">Chief administrator of the kingdom, overseeing daily operations and implementing council decisions.</p>
+                        <p class="leader-contact">contact@bugwerekingdom.org</p>
+                    </div>
+                </div>
+                
+                <div class="leader-card">
+                    <img src="img/3.jpg" alt="Nabwire Kaduya" class="leader-image">
+                    <div class="leader-details">
+                        <h3 class="leader-name">Nabwire Kaduya</h3>
+                        <span class="leader-title">Minister of Culture</span>
+                        <p class="leader-bio">Responsible for preserving and promoting Bugwere traditions, language, and cultural practices.</p>
+                        <p class="leader-contact">culture@bugwerekingdom.org</p>
+                    </div>
+                </div>
+                
+                <div class="leader-card">
+                    <img src="img/uh.jpg" alt="Nasozi Mwambu" class="leader-image">
+                    <div class="leader-details">
+                        <h3 class="leader-name">Nasozi Mwambu</h3>
+                        <span class="leader-title">Youth Representative</span>
+                        <p class="leader-bio">Advocates for youth interests and oversees programs for young community members.</p>
+                        <p class="leader-contact">youth@bugwerekingdom.org</p>
+                    </div>
+                </div>
+                
+                <div class="leader-card">
+                    <img src="img/3.jpg" alt="Namutosi Wamimbi" class="leader-image">
+                    <div class="leader-details">
+                        <h3 class="leader-name">Namutosi Wamimbi</h3>
+                        <span class="leader-title">Minister of Education</span>
+                        <p class="leader-bio">Oversees educational initiatives and preservation of indigenous knowledge.</p>
+                        <p class="leader-contact">education@bugwerekingdom.org</p>
+                    </div>
+                </div>
+                
+                <div class="leader-card">
+                    <img src="img/6.jpg" alt="Wakoli Nambafu" class="leader-image">
+                    <div class="leader-details">
+                        <h3 class="leader-name">Wakoli Nambafu</h3>
+                        <span class="leader-title">Minister of Development</span>
+                        <p class="leader-bio">Leads community development projects and economic initiatives.</p>
+                        <p class="leader-contact">development@bugwerekingdom.org</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="main-content government-structure">
+            <h2>Traditional Governance Structure</h2>
+            <p>The Bugwere Kingdom operates on a system that blends traditional leadership with modern administrative structures, ensuring both cultural preservation and effective governance.</p>
+            
+            <div class="structure-diagram">
+                <img src="img/structure-chart.svg" alt="Governance Structure" style="width: 100%;">
+                <p style="text-align: center; margin-top: 1rem;"><em>Organizational chart showing the hierarchy of the Bugwere traditional governance system</em></p>
+            </div>
+            
+            <h3 style="margin-top: 2rem;">Council Committees</h3>
+            
+            <table class="council-table">
+                <thead>
+                    <tr>
+                        <th>Committee</th>
+                        <th>Chairperson</th>
+                        <th>Focus Area</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Cultural Preservation</td>
+                        <td>Nabwire Kaduya</td>
+                        <td>Language, traditions, heritage sites</td>
+                    </tr>
+                    <tr>
+                        <td>Education & Youth</td>
+                        <td>Namutosi Wamimbi</td>
+                        <td>Schools, scholarships, youth programs</td>
+                    </tr>
+                    <tr>
+                        <td>Community Development</td>
+                        <td>Wakoli Nambafu</td>
+                        <td>Infrastructure, economic projects</td>
+                    </tr>
+                    <tr>
+                        <td>Conflict Resolution</td>
+                        <td>Elder Mwambu</td>
+                        <td>Mediation, traditional justice</td>
+                    </tr>
+                    <tr>
+                        <td>Health & Welfare</td>
+                        <td>Dr. Nabudere</td>
+                        <td>Healthcare initiatives, elder care</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="history.html">Our History</a></li>
+                        <li><a href="news.html">News & Events</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>About Us</h3>
+                    <ul>
+                        <li><a href="leadership.html">Royal Council</a></li>
+                        <li><a href="culture.html">Our Culture</a></li>
+                        <li><a href="heritage.html">Heritage Sites</a></li>
+                        <li><a href="projects.html">Community Projects</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Bugwere Royal Palace, Uganda</li>
+                        <li><i class="fas fa-phone"></i> +256 XXX XXX XXX</li>
+                        <li><i class="fas fa-envelope"></i> info@bugwerekingdom.org</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Follow Us</h3>
+                    <div class="social-media">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Obwa Ikumbania Bwa Bugwere Royal Kingdom. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Slider functionality
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("mySlides");
+            if (n > slides.length) {slideIndex = 1}
+            if (n < 1) {slideIndex = slides.length}
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            slides[slideIndex-1].style.display = "block";
+        }
+        
+        // Auto slide change every 5 seconds
+        setInterval(() => {
+            plusSlides(1);
+        }, 5000);
+        
+        // Animation on scroll
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.animated');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Language toggle functionality
+            const languageBtn = document.querySelector('.language-btn');
+            if (languageBtn) {
+                languageBtn.addEventListener('click', () => {
+                    // This would be expanded for actual language switching
+                    alert('Language switching functionality would be implemented here');
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
